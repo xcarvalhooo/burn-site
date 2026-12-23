@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BURN Creative Co. — Let it burn. Beyond limits.</title>
+<meta name="claude:search" content="Site da BURN Creative Co., estúdio audiovisual criativo. Abre com um contador de carga, segue para o reel em tela cheia com o título em laranja invertido sobre o vídeo e um cursor que vira botão de play. Tem grade de clientes, uma frase que se preenche com o scroll, uma tripa horizontal de cases e contato. Visual escuro de site de produtora de filmes.">
+<meta name="description" content="BURN Creative Co. é um estúdio audiovisual criativo. Let it burn. Beyond limits.">
+<meta name="theme-color" content="#070707">
+<meta property="og:title" content="BURN Creative Co.">
+<meta property="og:description" content="Estúdio audiovisual criativo. Let it burn. Beyond limits.">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/png" href="assets/logo/burn-icone-app.png">
+<link rel="preload" href="assets/fonts/BlauerNue-Bold.otf" as="font" type="font/otf" crossorigin>
+<link rel="stylesheet" href="css/site.css">
+<script>document.documentElement.classList.add("js","travado");</script>
+</head>
+<body>
+<!-- Carga: o B se desenha, o contador sobe e a cortina abre quando o vídeo do topo está pronto -->
+<div class="carga" id="carga" aria-hidden="true">
+  <div class="carga__logo">
+    <svg viewBox="-6 -6 312 456" xmlns="http://www.w3.org/2000/svg">
+      <defs><linearGradient id="cargaFogo" x1="0" y1="30" x2="300" y2="30" gradientUnits="userSpaceOnUse"><stop stop-color="#F11E0C"/><stop offset="0.28" stop-color="#EF342B"/><stop offset="0.7" stop-color="#FC7E2A"/><stop offset="1" stop-color="#F21905"/></linearGradient></defs>
+      <rect class="carga__barra" x="0" y="0" width="300" height="59.9" fill="url(#cargaFogo)"/>
+      <path class="carga__b" d="M290.367 303.81C283.963 293.331 276.182 285.338 267.184 279.781C258.133 274.17 249.824 270.412 242.149 268.348V259.191C249.771 256.863 257.869 252.893 266.337 247.335C274.859 241.778 282.216 233.839 288.462 223.518C294.707 213.196 297.83 199.964 297.83 183.715V178.687C297.83 160.109 293.278 144.177 284.068 130.839C274.859 117.448 261.997 107.127 245.483 99.9289C229.023 92.6777 209.651 89.0256 187.421 89.0256H0V147.777H47.9005V384.844H0V443.648H189.591C211.45 443.648 230.663 439.943 247.124 432.48C263.638 425.07 276.553 414.326 285.921 400.352C295.289 386.326 300 369.548 300 349.964V344.883C300 328.052 296.824 314.343 290.367 303.863V303.81ZM116.655 149.788H180.169C194.778 149.788 206.528 153.281 215.579 160.215C224.63 167.095 229.128 176.993 229.128 189.802V194.883C229.128 207.374 224.577 217.166 215.367 224.259C206.157 231.351 194.46 234.897 180.222 234.897H116.708V149.735L116.655 149.788ZM231.246 341.76C231.246 354.887 226.694 365.049 217.484 372.194C208.275 379.287 196.207 382.78 181.281 382.78H116.708V295.659H181.281C196.577 295.659 208.698 299.206 217.696 306.298C226.747 313.39 231.246 323.5 231.246 336.626V341.707V341.76Z"/>
+    </svg>
+  </div>
+  <div class="carga__num" id="cargaNum">000</div>
+  <div class="carga__texto burn-label">BURN creative.co<br>Let it burn. Beyond limits.</div>
+</div>
+
+<header class="nav" id="nav">
+  <a class="nav__logo" href="#topo" aria-label="BURN creative.co, início">
+    <img src="assets/logo/burn-icone-negativo.svg" width="22" height="32" alt="">
+  </a>
+  <nav class="nav__links" aria-label="Principal">
+    <a href="cases.html">Cases</a>
+    <a href="#estudio">Estúdio</a>
+    <a href="#contato">Contato</a>
+  </nav>
+</header>
+
+<!-- Cursor: vira PLAY sobre vídeo e ARRASTE sobre a tripa de cases -->
+<div class="cursor is-fora" id="cursor" aria-hidden="true"><div class="cursor__forma"><span class="cursor__play"><i>&lsaquo;</i>&#9654; Play<i>&rsaquo;</i></span><span class="cursor__drag">&lsaquo; Arraste &rsaquo;</span></div></div>
+
+<main>
+
+  <div class="sobrepoe">
+    <!-- HERO: o reel em tela cheia. Clicar em qualquer ponto abre o reel. -->
+    <section class="hero" id="topo" data-cursor="play">
+      <div class="hero__media pixel"><video id="heroVideo" muted loop playsinline preload="metadata" aria-hidden="true"></video></div>
+      <button class="hero__play" id="reelBtn" type="button">&#9654; Assistir o reel</button>
+      <div class="hero__conteudo" id="heroConteudo">
+        <div class="cantos">
+          <div class="hero__pilha" id="heroPilha"><h1 class="hero__h1" data-palavras>Let it burn.<br>Beyond limits.</h1></div>
+        </div>
+        <p class="hero__lead" data-entra><span>Estúdio audiovisual criativo.</span><span>A gente acende a ideia, roda o set e entrega o filme.</span></p>
+      </div>
+    </section>
+
+    <!-- CLIENTES: grade de marcas. Lista em conteudo/site.json -->
+    <section class="clientes" id="clientes" aria-label="Clientes" hidden>
+      <div class="cantos" data-ver><h2 class="h2 centro" data-palavras>Marcas que<br>rodaram com<br>a gente</h2></div>
+      <ul class="clientes__grade" id="clientesGrade" data-ver></ul>
+    </section>
+  </div>
+
+  <!-- ESTÚDIO: a frase do manifesto se preenche conforme o scroll -->
+  <section class="frase" id="estudio">
+    <div class="cantos" data-ver><h2 class="h2 centro" data-palavras>O estúdio</h2></div>
+    <p class="frase__texto" id="fraseTexto">Filme bom não pede licença. Chega, ocupa a tela toda e fica na cabeça. <em data-fogo>A gente faz desse jeito.</em></p>
+  </section>
+
+  <!-- CASES: só a tripa. A lista completa fica em cases.html -->
+  <section class="cases" id="cases">
+    <div class="cases__topo">
+      <div class="cantos" data-ver><h2 class="h2" data-palavras>Cases</h2></div>
+      <div class="cases__acoes">
+        <button class="seta" type="button" id="tripaAnt" aria-label="Cases anteriores">&larr;</button>
+        <button class="seta" type="button" id="tripaProx" aria-label="Próximos cases">&rarr;</button>
+        <a class="burn-btn burn-btn--ghost" href="cases.html">Todos os cases</a>
+      </div>
+    </div>
+    <div class="tripa" id="tripa" data-cursor="drag" tabindex="0" aria-label="Cases em destaque"></div>
+  </section>
+
+  <!-- SERVIÇOS: título e frase em cima; embaixo, o vídeo grande à esquerda e as frentes à direita. Itens em conteudo/site.json -->
+  <section class="servicos" id="servicos">
+    <div class="servicos__topo">
+      <div class="cantos" data-ver><h2 class="h2" data-palavras>O que a<br>gente faz</h2></div>
+      <p class="servicos__lead" data-entra>Do roteiro ao arquivo final. Filme pensado para o lugar onde ele vai passar, da TV ao feed.</p>
+    </div>
+    <div class="servicos__quadro pixel" id="servicosQuadro" data-entra><video muted playsinline preload="none" aria-hidden="true"></video><video muted playsinline preload="none" aria-hidden="true"></video></div>
+    <div class="servicos__grade" id="servicosGrade"></div>
+  </section>
+
+  <!-- PROCESSO: quatro etapas. Itens em conteudo/site.json -->
+  <section class="processo" id="processo">
+    <div class="cantos" data-ver><h2 class="h2 centro" data-palavras>Como a<br>gente roda</h2></div>
+    <ol class="processo__grade" id="processoGrade" data-ver></ol>
+  </section>
+
+  <section class="numeros-secao" aria-label="Números"><div class="numeros" id="numeros" hidden></div></section>
+
+  <!-- GALERIA: frames dos filmes, em duas faixas que correm em sentidos opostos -->
+  <section class="galeria" id="galeria" aria-label="Galeria" hidden>
+    <div class="cantos galeria__titulo" data-ver><h2 class="h2 centro" data-palavras>Galeria</h2></div>
+    <div class="galeria__linha" id="galeriaA"></div>
+    <div class="galeria__linha galeria__linha--volta" id="galeriaB"></div>
+  </section>
+
+  <!-- PERGUNTAS. Itens em conteudo/site.json -->
+  <section class="faq" id="faq" hidden>
+    <div class="cantos" data-ver><h2 class="h2" data-palavras>Perguntas<br>que sempre<br>chegam</h2></div>
+    <div class="faq__lista" id="faqLista" data-entra></div>
+  </section>
+
+  <!-- CONTATO -->
+  <section class="contato" id="contato">
+    <div class="contato__esq">
+      <div class="cantos" data-ver><h2 class="h2" data-palavras>Bora rodar!</h2></div>
+      <p class="contato__frase" data-entra>Conta a ideia, o prazo e onde o filme vai passar. A gente volta com plano e orçamento.</p>
+      <form class="formulario" id="formulario" novalidate data-entra>
+        <div class="campo"><label class="so-leitor" for="campoNome">Nome</label><input id="campoNome" name="nome" type="text" autocomplete="name" placeholder="Nome" required></div>
+        <div class="campo"><label class="so-leitor" for="campoEmail">E-mail</label><input id="campoEmail" name="email" type="email" autocomplete="email" placeholder="E-mail" required></div>
+        <div class="campo campo--largo"><label class="so-leitor" for="campoMensagem">Descreva seu projeto</label><textarea id="campoMensagem" name="mensagem" placeholder="Descreva seu projeto" required></textarea></div>
+        <div class="formulario__fim">
+          <button class="burn-btn burn-btn--primary" type="submit">Enviar pedido</button>
+          <p class="formulario__status" id="formStatus" role="status" aria-live="polite"></p>
+        </div>
+      </form>
+    </div>
+    <div class="contato__dir" data-entra>
+      <ul class="lista-contato" id="contatoDiretos"></ul>
+      <ul class="redes" id="contatoRedes"></ul>
+      <ul class="lista-nav">
+        <li><a href="cases.html">Cases</a></li>
+        <li><a href="#estudio">Estúdio</a></li>
+        <li><a href="#topo">Início</a></li>
+      </ul>
+    </div>
+    <footer class="rodape">
+      <img src="assets/logo/burn-principal-negativo.svg" width="1000" height="180" alt="BURN creative.co" loading="lazy">
+      <span class="burn-label">Let it burn. Beyond limits.</span>
+      <span class="burn-label">&copy; 2026 BURN Creative Co. / Est. 2020</span>
+    </footer>
+  </section>
+
+</main>
+
+<!-- Player do filme completo -->
+<dialog class="player" id="player" aria-label="Player">
+  <div class="player__topo">
+    <span class="burn-label burn-label--ink player__titulo" id="playerTitulo"></span>
+    <button class="burn-label burn-label--ink player__fechar" id="playerFechar" type="button">Fechar</button>
+  </div>
+  <div class="player__palco" id="playerPalco"></div>
+</dialog>
+
+<script src="js/site.js" defer></script>
+
+<!-- Só para a prévia dentro do Claude: devolve o que foi digitado no formulário quando a prévia recarrega. Fora do Claude não faz nada; pode apagar. -->
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

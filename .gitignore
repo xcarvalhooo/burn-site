@@ -1,0 +1,7 @@
+# Os originais são pesados e ficam só no computador
+videos/originais/*
+!videos/originais/.gitkeep
+videos/web/.cache.json
+.DS_Store
+__pycache__/
+conteudo/projetos.anterior.json

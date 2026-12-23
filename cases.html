@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cases — BURN Creative Co.</title>
+<meta name="claude:search" content="Página de cases da BURN Creative Co. Grade com todos os filmes do portfólio: passar o mouse toca um trecho e clicar abre o filme. Os verticais ficam em uma grade própria. Visual escuro com detalhes em laranja.">
+<meta name="description" content="Cases da BURN Creative Co.: filmes publicitários, institucionais e conteúdo para social.">
+<meta name="theme-color" content="#070707">
+<meta property="og:title" content="BURN Creative Co.">
+<meta property="og:description" content="Estúdio audiovisual criativo. Let it burn. Beyond limits.">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/png" href="assets/logo/burn-icone-app.png">
+<link rel="preload" href="assets/fonts/BlauerNue-Bold.otf" as="font" type="font/otf" crossorigin>
+<link rel="stylesheet" href="css/site.css">
+<script>document.documentElement.classList.add("js");</script>
+</head>
+<body>
+<header class="nav" id="nav">
+  <a class="nav__logo" href="index.html#topo" aria-label="BURN creative.co, início">
+    <img src="assets/logo/burn-icone-negativo.svg" width="22" height="32" alt="">
+  </a>
+  <nav class="nav__links" aria-label="Principal">
+    <a href="cases.html" aria-current="page">Cases</a>
+    <a href="index.html#estudio">Estúdio</a>
+    <a href="#contato">Contato</a>
+  </nav>
+</header>
+
+<!-- Cursor: vira PLAY sobre vídeo e ARRASTE sobre a tripa de cases -->
+<div class="cursor is-fora" id="cursor" aria-hidden="true"><div class="cursor__forma"><span class="cursor__play"><i>&lsaquo;</i>&#9654; Play<i>&rsaquo;</i></span><span class="cursor__drag">&lsaquo; Arraste &rsaquo;</span></div></div>
+
+<main>
+
+  <div class="pagina-topo" id="topo">
+    <div class="cantos" data-ver><h1 class="h1-pagina" data-palavras>Cases</h1></div>
+    <span class="burn-label" id="contagem"></span>
+  </div>
+
+  <!-- Todos os filmes. Lista em conteudo/projetos.json -->
+  <div class="grade-cases" id="gradeCases"></div>
+  <div id="blocoVerticais" hidden>
+    <div class="subtitulo"><span class="burn-label burn-label--ink">Vertical / Social</span></div>
+    <div class="grade-cases grade-cases--vertical" id="gradeVerticais"></div>
+  </div>
+
+  <!-- CONTATO -->
+  <section class="contato" id="contato">
+    <div class="contato__esq">
+      <div class="cantos" data-ver><h2 class="h2" data-palavras>Bora rodar!</h2></div>
+      <p class="contato__frase" data-entra>Conta a ideia, o prazo e onde o filme vai passar. A gente volta com plano e orçamento.</p>
+      <form class="formulario" id="formulario" novalidate data-entra>
+        <div class="campo"><label class="so-leitor" for="campoNome">Nome</label><input id="campoNome" name="nome" type="text" autocomplete="name" placeholder="Nome" required></div>
+        <div class="campo"><label class="so-leitor" for="campoEmail">E-mail</label><input id="campoEmail" name="email" type="email" autocomplete="email" placeholder="E-mail" required></div>
+        <div class="campo campo--largo"><label class="so-leitor" for="campoMensagem">Descreva seu projeto</label><textarea id="campoMensagem" name="mensagem" placeholder="Descreva seu projeto" required></textarea></div>
+        <div class="formulario__fim">
+          <button class="burn-btn burn-btn--primary" type="submit">Enviar pedido</button>
+          <p class="formulario__status" id="formStatus" role="status" aria-live="polite"></p>
+        </div>
+      </form>
+    </div>
+    <div class="contato__dir" data-entra>
+      <ul class="lista-contato" id="contatoDiretos"></ul>
+      <ul class="redes" id="contatoRedes"></ul>
+      <ul class="lista-nav">
+        <li><a href="cases.html">Cases</a></li>
+        <li><a href="index.html#estudio">Estúdio</a></li>
+        <li><a href="index.html#topo">Início</a></li>
+      </ul>
+    </div>
+    <footer class="rodape">
+      <img src="assets/logo/burn-principal-negativo.svg" width="1000" height="180" alt="BURN creative.co" loading="lazy">
+      <span class="burn-label">Let it burn. Beyond limits.</span>
+      <span class="burn-label">&copy; 2026 BURN Creative Co. / Est. 2020</span>
+    </footer>
+  </section>
+
+</main>
+
+<!-- Player do filme completo -->
+<dialog class="player" id="player" aria-label="Player">
+  <div class="player__topo">
+    <span class="burn-label burn-label--ink player__titulo" id="playerTitulo"></span>
+    <button class="burn-label burn-label--ink player__fechar" id="playerFechar" type="button">Fechar</button>
+  </div>
+  <div class="player__palco" id="playerPalco"></div>
+</dialog>
+
+<script src="js/site.js" defer></script>
+
+<!-- Só para a prévia dentro do Claude: devolve o que foi digitado no formulário quando a prévia recarrega. Fora do Claude não faz nada; pode apagar. -->
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

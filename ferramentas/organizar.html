@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Organizar cases — BURN</title>
+<link rel="icon" type="image/png" href="../assets/logo/burn-icone-app.png">
+<link rel="stylesheet" href="../css/site.css">
+<style>
+  body { padding:0 var(--margem) 140px; }
+  body::after { display:none; }
+  .topo { position:sticky; top:0; z-index:5; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:16px 32px; padding:20px 0; background:var(--ground); border-bottom:1px solid var(--line-strong); }
+  .topo h1 { font-family:var(--font-display); font-weight:700; font-size:clamp(22px, 2.6vw, 36px); line-height:1; letter-spacing:-0.02em; text-transform:uppercase; }
+  .topo__acoes { display:flex; flex-wrap:wrap; align-items:center; gap:12px 24px; }
+  .status { font-size:14px; min-width:14em; }
+  .status.is-pendente { color:var(--brasa); }
+  .ajuda { max-width:60em; margin:24px 0; font-size:16px; line-height:1.55; font-weight:300; }
+  .ajuda b { font-weight:600; }
+  .bloco { margin-top:36px; }
+  .bloco__titulo { display:flex; align-items:baseline; gap:16px; padding-bottom:10px; border-bottom:1px solid var(--line-strong); }
+  .bloco__titulo h2 { font-family:var(--font-display); font-weight:700; font-size:20px; letter-spacing:-0.01em; text-transform:uppercase; }
+  .lista { list-style:none; margin:0; padding:0; }
+  .linha { display:grid; grid-template-columns:44px 132px minmax(0, 3fr) minmax(0, 2fr) 92px auto 84px; gap:12px; align-items:center; padding:10px 0; border-bottom:1px solid var(--line); background:var(--ground); }
+  .linha.is-arrastando { opacity:.35; }
+  .linha.is-alvo-cima { box-shadow:0 -3px 0 var(--destaque); }
+  .linha.is-alvo-baixo { box-shadow:0 3px 0 var(--destaque); }
+  .pega { display:grid; place-items:center; height:74px; cursor:grab; color:var(--ink-muted); font-size:22px; user-select:none; }
+  .pega:active { cursor:grabbing; }
+  .linha__num { font-family:var(--font-display); font-weight:700; font-size:13px; color:var(--ink-muted); }
+  .linha img { width:132px; height:74px; object-fit:cover; background:var(--ground-raised); }
+  .linha--vertical img { object-fit:contain; }
+  .linha input[type=text], .linha input[type=number] { width:100%; padding:10px 12px; background:var(--ground-raised); border:1px solid var(--line-strong); border-radius:0; color:var(--ink); font-family:var(--font-text); font-size:15px; }
+  .linha input:focus { outline:2px solid var(--focus); outline-offset:1px; }
+  .rotulo { display:grid; gap:4px; }
+  .rotulo > span { font-size:10px; letter-spacing:.08em; text-transform:uppercase; color:var(--ink-muted); }
+  .marca { display:flex; align-items:center; gap:8px; font-size:13px; white-space:nowrap; cursor:pointer; }
+  .marca input { width:20px; height:20px; accent-color:var(--destaque); }
+  .setas { display:flex; gap:4px; }
+  .setas button { width:38px; height:38px; background:none; border:1px solid var(--line-strong); color:var(--ink); font-size:16px; cursor:pointer; }
+  .setas button:hover { background:var(--ink); color:var(--ground); }
+  .erro { padding:24px; border:1px solid var(--destaque); max-width:46em; margin-top:32px; line-height:1.6; }
+  @media (max-width:1000px) { .linha { grid-template-columns:36px 96px minmax(0, 1fr) 84px; } .linha img { width:96px; height:54px; } .linha .campo-cliente, .linha .campo-ano, .linha .marca { grid-column:3 / -1; } }
+</style>
+</head>
+<body>
+<div class="topo">
+  <h1>Organizar cases</h1>
+  <div class="topo__acoes">
+    <span class="status" id="status" role="status" aria-live="polite"></span>
+    <button class="burn-btn" id="desfazer" type="button">Desfazer mudanças</button>
+    <button class="burn-btn burn-btn--primary" id="salvar" type="button">Salvar</button>
+  </div>
+</div>
+
+<p class="ajuda"><b>Arraste</b> pela alça à&nbsp;esquerda (ou&nbsp;use as&nbsp;setas) para mudar a&nbsp;ordem. A&nbsp;ordem daqui é&nbsp;a&nbsp;ordem do&nbsp;site. Marque <b>Na home</b> nos filmes que devem aparecer na tripa da página inicial. Ao terminar, clique em <b>Salvar</b>; para&nbsp;publicar, rode&nbsp;o&nbsp;"Atualizar&nbsp;site".</p>
+
+<div id="conteudo"></div>
+
+<script>
+(function () {
+  "use strict";
+  const $ = (id) => document.getElementById(id);
+  const conteudo = $("conteudo"), status = $("status");
+  let original = "", pendente = false;
+
+  function el(tag, classe, texto) { const n = document.createElement(tag); if (classe) n.className = classe; if (texto != null) n.textContent = texto; return n; }
+  function marcar(mudou) {
+    pendente = mudou;
+    status.textContent = mudou ? "Há mudanças não salvas." : "";
+    status.classList.toggle("is-pendente", mudou);
+  }
+  function numerar() {
+    document.querySelectorAll(".lista").forEach((lista) => {
+      lista.querySelectorAll(".linha__num").forEach((n, i) => { n.textContent = String(i + 1).padStart(2, "0"); });
+    });
+  }
+
+  function campo(rotulo, classe, valor, tipo) {
+    const caixa = el("label", "rotulo " + classe);
+    caixa.appendChild(el("span", null, rotulo));
+    const input = el("input");
+    input.type = tipo || "text";
+    input.value = valor == null ? "" : valor;
+    input.addEventListener("input", () => marcar(true));
+    caixa.appendChild(input);
+    return caixa;
+  }
+
+  function linha(p, vertical) {
+    const li = el("li", "linha" + (vertical ? " linha--vertical" : ""));
+    li.dataset.slug = p.slug;
+    const pega = el("div", "pega");
+    pega.title = "Arraste para mudar a ordem";
+    pega.draggable = true;
+    pega.appendChild(el("span", null, "\u2630"));
+    const num = el("span", "linha__num");
+    pega.appendChild(num);
+    li.appendChild(pega);
+    const img = el("img");
+    img.src = "../" + p.capa; img.alt = ""; img.loading = "lazy"; img.draggable = false;
+    li.appendChild(img);
+    li.appendChild(campo("Título", "campo-titulo", p.titulo));
+    li.appendChild(campo("Cliente", "campo-cliente", p.cliente));
+    const ano = campo("Ano", "campo-ano", p.ano, "number");
+    ano.querySelector("input").min = 1990; ano.querySelector("input").max = 2100;
+    li.appendChild(ano);
+    const marca = el("label", "marca");
+    const caixa = el("input");
+    caixa.type = "checkbox"; caixa.checked = !!p.destaque;
+    caixa.addEventListener("change", () => marcar(true));
+    marca.appendChild(caixa);
+    marca.appendChild(document.createTextNode(vertical ? "Destaque" : "Na home"));
+    if (vertical) marca.style.visibility = "hidden"; // a tripa da home só usa horizontais
+    li.appendChild(marca);
+    const setas = el("div", "setas");
+    [["\u2191", -1, "Subir"], ["\u2193", 1, "Descer"]].forEach(([sinal, sentido, nome]) => {
+      const b = el("button", null, sinal);
+      b.type = "button"; b.setAttribute("aria-label", nome);
+      b.addEventListener("click", () => {
+        const vizinho = sentido < 0 ? li.previousElementSibling : li.nextElementSibling;
+        if (!vizinho) return;
+        if (sentido < 0) li.parentNode.insertBefore(li, vizinho); else li.parentNode.insertBefore(vizinho, li);
+        numerar(); marcar(true); b.focus();
+      });
+      setas.appendChild(b);
+    });
+    li.appendChild(setas);
+
+    pega.addEventListener("dragstart", (e) => {
+      arrastado = li; li.classList.add("is-arrastando");
+      e.dataTransfer.effectAllowed = "move";
+      e.dataTransfer.setData("text/plain", p.slug);
+      e.dataTransfer.setDragImage(li, 20, 20);
+    });
+    pega.addEventListener("dragend", () => { li.classList.remove("is-arrastando"); limparAlvos(); arrastado = null; });
+    li.addEventListener("dragover", (e) => {
+      if (!arrastado || arrastado === li || arrastado.parentNode !== li.parentNode) return;
+      e.preventDefault();
+      const r = li.getBoundingClientRect();
+      const cima = e.clientY < r.top + r.height / 2;
+      limparAlvos();
+      li.classList.add(cima ? "is-alvo-cima" : "is-alvo-baixo");
+    });
+    li.addEventListener("drop", (e) => {
+      if (!arrastado || arrastado === li || arrastado.parentNode !== li.parentNode) return;
+      e.preventDefault();
+      const cima = li.classList.contains("is-alvo-cima");
+      li.parentNode.insertBefore(arrastado, cima ? li : li.nextSibling);
+      limparAlvos(); numerar(); marcar(true);
+    });
+    return li;
+  }
+  let arrastado = null;
+  function limparAlvos() { document.querySelectorAll(".is-alvo-cima, .is-alvo-baixo").forEach((n) => n.classList.remove("is-alvo-cima", "is-alvo-baixo")); }
+
+  function bloco(titulo, nota, projetos, vertical) {
+    if (!projetos.length) return;
+    const caixa = el("section", "bloco");
+    const topo = el("div", "bloco__titulo");
+    topo.appendChild(el("h2", null, titulo));
+    topo.appendChild(el("span", "burn-label", nota));
+    caixa.appendChild(topo);
+    const lista = el("ol", "lista");
+    projetos.forEach((p) => lista.appendChild(linha(p, vertical)));
+    caixa.appendChild(lista);
+    conteudo.appendChild(caixa);
+  }
+
+  function montar(projetos) {
+    conteudo.textContent = "";
+    bloco("Horizontais", projetos.filter((p) => p.formato !== "9:16").length + " filmes / home e página de cases", projetos.filter((p) => p.formato !== "9:16"), false);
+    bloco("Verticais", projetos.filter((p) => p.formato === "9:16").length + " filmes / fim da página de cases", projetos.filter((p) => p.formato === "9:16"), true);
+    numerar(); marcar(false);
+  }
+
+  function coletar() {
+    return Array.from(document.querySelectorAll(".linha")).map((li) => {
+      const ano = li.querySelector(".campo-ano input").value.trim();
+      return {
+        slug: li.dataset.slug,
+        titulo: li.querySelector(".campo-titulo input").value,
+        cliente: li.querySelector(".campo-cliente input").value,
+        ano: ano ? parseInt(ano, 10) : "",
+        destaque: li.querySelector(".marca input").checked,
+      };
+    });
+  }
+
+  async function carregar() {
+    try {
+      const r = await fetch("../conteudo/projetos.json", { cache: "no-store" });
+      if (!r.ok) throw new Error(r.status);
+      original = await r.text();
+      montar(JSON.parse(original));
+    } catch (e) {
+      conteudo.appendChild(el("p", "erro", "Não consegui abrir a lista de filmes. Esta tela precisa ser aberta pelo arquivo \"Organizar cases.command\", na pasta do site."));
+      $("salvar").disabled = true; $("desfazer").disabled = true;
+    }
+  }
+
+  $("salvar").addEventListener("click", async () => {
+    const lista = coletar();
+    if (lista.some((p) => !p.titulo.trim())) { status.textContent = "Tem filme sem título."; status.classList.add("is-pendente"); return; }
+    status.textContent = "Salvando...";
+    try {
+      const r = await fetch("/salvar", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(lista) });
+      const resposta = await r.json();
+      if (!r.ok || !resposta.ok) throw new Error(resposta.erro || r.status);
+      original = await (await fetch("../conteudo/projetos.json", { cache: "no-store" })).text();
+      marcar(false);
+      status.textContent = "Salvo. " + resposta.total + " filmes na nova ordem.";
+    } catch (e) {
+      status.textContent = "Não salvou: " + e.message + ". O organizador ainda está aberto no Terminal?";
+      status.classList.add("is-pendente");
+    }
+  });
+  $("desfazer").addEventListener("click", () => { if (original) montar(JSON.parse(original)); });
+  addEventListener("beforeunload", (e) => { if (pendente) { e.preventDefault(); e.returnValue = ""; } });
+  carregar();
+})();
+</script>
+</body>
+</html>

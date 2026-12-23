@@ -1,0 +1,161 @@
+{
+  "hero": {
+    "video": "videos/web/showreel.mp4",
+    "preview": "videos/web/showreel-preview.mp4",
+    "capa": "videos/web/showreel.jpg",
+    "previewInicio": 0
+  },
+  "clientes": [
+    {
+      "nome": "Vivo",
+      "logo": "assets/clientes/vivo.svg"
+    },
+    {
+      "nome": "Coca-Cola",
+      "logo": "assets/clientes/coca-cola.svg"
+    },
+    {
+      "nome": "Embraer",
+      "logo": "assets/clientes/embraer.svg"
+    },
+    {
+      "nome": "Volkswagen",
+      "logo": "assets/clientes/volkswagen.svg"
+    },
+    {
+      "nome": "Dell Technologies",
+      "logo": "assets/clientes/dell.svg"
+    },
+    {
+      "nome": "Bloomberg",
+      "logo": "assets/clientes/bloomberg.svg"
+    },
+    {
+      "nome": "Buser",
+      "logo": "assets/clientes/buser.svg"
+    },
+    {
+      "nome": "Diadora",
+      "logo": "assets/clientes/diadora.svg"
+    },
+    {
+      "nome": "Oscar Calçados",
+      "logo": "assets/clientes/oscar-calcados.svg"
+    },
+    {
+      "nome": "Melitta",
+      "logo": "assets/clientes/melitta.svg"
+    },
+    {
+      "nome": "Vinícola Aurora",
+      "logo": "assets/clientes/aurora.svg"
+    },
+    {
+      "nome": "Team Vitality",
+      "logo": "assets/clientes/team-vitality.svg"
+    },
+    {
+      "nome": "G2 Esports",
+      "logo": "assets/clientes/g2-esports.svg"
+    },
+    {
+      "nome": "Jacques Janine",
+      "logo": "assets/clientes/jacques-janine.svg"
+    },
+    {
+      "nome": "Red Balloon",
+      "logo": "assets/clientes/red-balloon.png"
+    },
+    {
+      "nome": "Cappuccino",
+      "logo": "assets/clientes/cappuccino.png"
+    }
+  ],
+  "numeros": [
+    {
+      "valor": 346,
+      "sufixo": "",
+      "rotulo": "diárias de set",
+      "icone": "claquete"
+    },
+    {
+      "valor": 450,
+      "sufixo": "+",
+      "rotulo": "filmes entregues",
+      "icone": "filme"
+    },
+    {
+      "valor": 250,
+      "sufixo": "TB",
+      "rotulo": "material bruto",
+      "icone": "disco"
+    }
+  ],
+  "contato": {
+    "cidade": "",
+    "email": "contato@burncreative.co",
+    "whatsapp": "",
+    "instagram": "burncreativeco",
+    "linkedin": "https://www.linkedin.com/company/burn-creative-co",
+    "vimeo": "https://vimeo.com/burncreativeco",
+    "youtube": "",
+    "formspree": ""
+  },
+  "servicos": {
+    "itens": [
+      {
+        "titulo": "Filme publicitário",
+        "texto": "Campanha, lançamento e filme de produto. Ideia forte, set afinado e finalização de cinema."
+      },
+      {
+        "titulo": "Institucional e eventos",
+        "texto": "Manifesto, case, cobertura e recap. A história da marca contada com ritmo, sem cara de vídeo corporativo."
+      },
+      {
+        "titulo": "Social e fashion film",
+        "texto": "Reels, verticais e fashion film. Conteúdo que nasce no formato da rede, não adaptado na marra."
+      }
+    ],
+    "videos": []
+  },
+  "processo": [
+    {
+      "titulo": "Briefing",
+      "texto": "A gente ouve a ideia, o prazo e onde o filme vai passar. Você recebe proposta com escopo e valor fechados."
+    },
+    {
+      "titulo": "Criação",
+      "texto": "Roteiro, referências e decupagem. O filme fica de pé no papel antes de ligar a câmera."
+    },
+    {
+      "titulo": "Set",
+      "texto": "Produção, direção e fotografia. Equipe do tamanho do projeto e diária sem susto."
+    },
+    {
+      "titulo": "Pós e entrega",
+      "texto": "Montagem, cor, motion e som. Sai o filme e saem as versões para cada tela."
+    }
+  ],
+  "faq": [
+    {
+      "pergunta": "Quanto custa um filme?",
+      "resposta": "Depende de roteiro, diárias, equipe e finalização. A gente monta o orçamento em cima do seu briefing e manda a proposta em três opções de escopo."
+    },
+    {
+      "pergunta": "Em quanto tempo fica pronto?",
+      "resposta": "Varia com o tamanho do projeto. O prazo vem fechado na proposta, etapa por etapa, antes de qualquer coisa começar."
+    },
+    {
+      "pergunta": "Vocês cuidam de tudo, do roteiro à entrega?",
+      "resposta": "Sim: criação, produção, set e pós. Também entramos em só uma etapa quando o projeto já chega com parte resolvida."
+    },
+    {
+      "pergunta": "Entregam versões para redes sociais?",
+      "resposta": "Sim. Horizontal, vertical e os cortes que cada rede pede, pensados desde a decupagem."
+    },
+    {
+      "pergunta": "Como começo um projeto?",
+      "resposta": "Manda a ideia pelo formulário aqui embaixo. A gente responde com as primeiras perguntas e marca uma conversa."
+    }
+  ]
+}
