@@ -8,6 +8,39 @@
   const raiz = document.documentElement;
   const semMovimento = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const temHover = matchMedia("(hover: hover) and (pointer: fine)").matches;
+
+  /* ---------- Idioma: português no Brasil, inglês fora ----------
+     Site estático não enxerga o país de quem acessa, então vale o fuso horário do aparelho.
+     Para testar: abrir com ?lang=en ou ?lang=pt no endereço. */
+  const FUSOS_BR = ["America/Sao_Paulo", "America/Bahia", "America/Fortaleza", "America/Recife", "America/Maceio", "America/Belem", "America/Santarem", "America/Araguaina", "America/Manaus", "America/Cuiaba", "America/Campo_Grande", "America/Porto_Velho", "America/Boa_Vista", "America/Rio_Branco", "America/Eirunepe", "America/Noronha"];
+  function idioma() {
+    const pedido = new URLSearchParams(location.search).get("lang");
+    if (pedido === "en" || pedido === "pt") { try { sessionStorage.setItem("burn-lang", pedido); } catch (e) {} return pedido; }
+    try { const guardado = sessionStorage.getItem("burn-lang"); if (guardado === "en" || guardado === "pt") return guardado; } catch (e) {}
+    let fuso = "";
+    try { fuso = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch (e) {}
+    if (fuso) return FUSOS_BR.includes(fuso) ? "pt" : "en";
+    return /^pt/i.test(navigator.language || "pt") ? "pt" : "en";
+  }
+  const EN = idioma() === "en";
+  const t = (pt, en) => (EN ? en : pt);
+  /* Os textos em inglês do HTML ficam no atributo data-en de cada elemento. */
+  function traduzir() {
+    if (!EN) return;
+    document.documentElement.lang = "en";
+    document.querySelectorAll("[data-en]").forEach((no) => { no.innerHTML = no.dataset.en; });
+    document.querySelectorAll("[data-en-placeholder]").forEach((no) => { no.placeholder = no.dataset.enPlaceholder; });
+  }
+  /* Os textos em inglês do site.json ficam no bloco "en", item por item, na mesma ordem. */
+  function emIngles(dados) {
+    if (!EN || !dados.en) return dados;
+    const en = dados.en;
+    const casar = (lista, outra) => (lista || []).map((item, i) => Object.assign({}, item, (outra || [])[i] || {}));
+    const saida = Object.assign({}, dados);
+    ["numeros", "processo", "faq"].forEach((chave) => { if (en[chave]) saida[chave] = casar(dados[chave], en[chave]); });
+    if (en.servicos && dados.servicos) saida.servicos = Object.assign({}, dados.servicos, { itens: casar(dados.servicos.itens, en.servicos.itens) });
+    return saida;
+  }
   const limitar = (v, a, b) => Math.min(b, Math.max(a, v));
 
   function el(tag, classe, texto) {
@@ -223,7 +256,7 @@
     a.href = "#";
     a.draggable = false;
     a.setAttribute("data-entra", "");
-    a.setAttribute("aria-label", "Assistir " + projeto.titulo + (projeto.cliente ? ", " + projeto.cliente : ""));
+    a.setAttribute("aria-label", t("Assistir ", "Watch ") + projeto.titulo + (projeto.cliente ? ", " + projeto.cliente : ""));
 
     const quadro = el("div", "filme__quadro");
     if (projeto.capa) {
@@ -364,7 +397,7 @@
     });
     if (verticais.children.length) $("blocoVerticais").hidden = false;
     if (!cartoes.length) grade.appendChild(el("p", "aviso", "Os cases entram aqui. Rode o \"Atualizar site\" para comprimir os vídeos."));
-    $("contagem").textContent = cartoes.length ? cartoes.length + " filmes" : "";
+    $("contagem").textContent = cartoes.length ? cartoes.length + t(" filmes", " films") : "";
     previewNoToque(cartoes);
     observar(grade.parentNode);
   }
@@ -672,11 +705,11 @@
       const email = $("campoEmail").value.trim();
       const mensagem = $("campoMensagem").value.trim();
       if (!nome || !mensagem || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-        status.textContent = "Preencha nome, um e-mail válido e o projeto.";
+        status.textContent = t("Preencha nome, um e-mail válido e o projeto.", "Fill in your name, a valid e-mail and the project.");
         return;
       }
       if (contato.formspree) {
-        status.textContent = "Enviando...";
+        status.textContent = t("Enviando...", "Sending...");
         try {
           const resposta = await fetch("https://formspree.io/f/" + contato.formspree, {
             method: "POST",
@@ -685,16 +718,16 @@
           });
           if (!resposta.ok) throw new Error("falhou");
           form.reset();
-          status.textContent = "Recebido. A gente responde logo.";
+          status.textContent = t("Recebido. A gente responde logo.", "Got it. We'll get back to you soon.");
         } catch (erro) {
-          status.textContent = "Não foi desta vez. Escreva direto para " + (contato.email || "a gente") + ".";
+          status.textContent = t("Não foi desta vez. Escreva direto para ", "That didn't go through. Write straight to ") + (contato.email || t("a gente", "us")) + ".";
         }
         return;
       }
       if (contato.email) {
         const assunto = encodeURIComponent("Novo projeto — " + nome);
         const corpo = encodeURIComponent(mensagem + "\n\n" + nome + "\n" + email);
-        status.textContent = "Abrindo seu app de e-mail. Se nada abrir, escreva para " + contato.email + ".";
+        status.textContent = t("Abrindo seu app de e-mail. Se nada abrir, escreva para ", "Opening your e-mail app. If nothing opens, write to ") + contato.email + ".";
         location.href = "mailto:" + contato.email + "?subject=" + assunto + "&body=" + corpo;
       } else {
         status.textContent = "Falta configurar o e-mail de contato em conteudo/site.json.";
@@ -714,6 +747,7 @@
   }
 
   async function iniciar() {
+    traduzir();
     semViuvas();
     document.querySelectorAll("[data-palavras]").forEach(partirPalavras);
     tituloInvertido();
@@ -728,7 +762,7 @@
     observar();
 
     const [site, projetos] = await Promise.all([ler("conteudo/site.json", null), ler("conteudo/projetos.json", null)]);
-    const dados = site || {};
+    const dados = emIngles(site || {});
     montarHero(dados.hero);
     montarClientes(dados.clientes);
     const emDestaque = (projetos || []).filter((p) => p && p.preview && p.formato !== "9:16");

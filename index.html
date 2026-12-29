@@ -34,14 +34,14 @@
     <img src="assets/logo/burn-icone-negativo.svg" width="22" height="32" alt="">
   </a>
   <nav class="nav__links" aria-label="Principal">
+    <a href="#estudio">BURN</a>
     <a href="cases.html">Cases</a>
-    <a href="#estudio">Estúdio</a>
-    <a href="#contato">Contato</a>
+    <a href="#contato" data-en="Contact">Contato</a>
   </nav>
 </header>
 
 <!-- Cursor: vira PLAY sobre vídeo e ARRASTE sobre a tripa de cases -->
-<div class="cursor is-fora" id="cursor" aria-hidden="true"><div class="cursor__forma"><span class="cursor__play"><i>&lsaquo;</i>&#9654; Play<i>&rsaquo;</i></span><span class="cursor__drag">&lsaquo; Arraste &rsaquo;</span></div></div>
+<div class="cursor is-fora" id="cursor" aria-hidden="true"><div class="cursor__forma"><span class="cursor__play"><i>&lsaquo;</i>&#9654; Play<i>&rsaquo;</i></span><span class="cursor__drag" data-en="&amp;lsaquo; Drag &amp;rsaquo;">&lsaquo; Arraste &rsaquo;</span></div></div>
 
 <main>
 
@@ -49,26 +49,26 @@
     <!-- HERO: o reel em tela cheia. Clicar em qualquer ponto abre o reel. -->
     <section class="hero" id="topo" data-cursor="play">
       <div class="hero__media pixel"><video id="heroVideo" muted loop playsinline preload="metadata" aria-hidden="true"></video></div>
-      <button class="hero__play" id="reelBtn" type="button">&#9654; Assistir o reel</button>
+      <button class="hero__play" id="reelBtn" type="button" data-en="&amp;#9654; Watch the reel">&#9654; Assistir o reel</button>
       <div class="hero__conteudo" id="heroConteudo">
         <div class="cantos">
-          <div class="hero__pilha" id="heroPilha"><h1 class="hero__h1" data-palavras>Let it burn.<br>Beyond limits.</h1></div>
+          <div class="hero__pilha" id="heroPilha"><h1 class="hero__h1" data-palavras>Let it<br class="mob"> burn.<br>Beyond<br class="mob"> limits.</h1></div>
         </div>
-        <p class="hero__lead" data-entra><span>Estúdio audiovisual criativo.</span><span>A gente acende a ideia, roda o set e entrega o filme.</span></p>
+        <p class="hero__lead" data-entra><span data-en="Creative film studio.">Estúdio audiovisual criativo.</span><span data-en="We spark the idea, run the set and deliver the film.">A gente acende a ideia, roda o set e entrega o filme.</span></p>
       </div>
     </section>
 
     <!-- CLIENTES: grade de marcas. Lista em conteudo/site.json -->
     <section class="clientes" id="clientes" aria-label="Clientes" hidden>
-      <div class="cantos" data-ver><h2 class="h2 centro" data-palavras>Marcas que<br>rodaram com<br>a gente</h2></div>
+      <div class="cantos" data-ver><h2 class="h2 centro" data-palavras data-en="Brands that&lt;br&gt;rolled&lt;br&gt;with us">Marcas que<br>rodaram com<br>a gente</h2></div>
       <ul class="clientes__grade" id="clientesGrade" data-ver></ul>
     </section>
   </div>
 
   <!-- ESTÚDIO: a frase do manifesto se preenche conforme o scroll -->
   <section class="frase" id="estudio">
-    <div class="cantos" data-ver><h2 class="h2 centro" data-palavras>O estúdio</h2></div>
-    <p class="frase__texto" id="fraseTexto">Filme bom não pede licença. Chega, ocupa a tela toda e fica na cabeça. <em data-fogo>A gente faz desse jeito.</em></p>
+    <div class="cantos" data-ver><h2 class="h2 centro" data-palavras data-en="BURN">A BURN</h2></div>
+    <p class="frase__texto" id="fraseTexto" data-en="Good film doesn't ask permission. It shows up, takes over the screen and stays in your head. &lt;em data-fogo&gt;That's how we do it.&lt;/em&gt;">Filme bom não pede licença. Chega, ocupa a tela toda e fica na cabeça. <em data-fogo>A gente faz desse jeito.</em></p>
   </section>
 
   <!-- CASES: só a tripa. A lista completa fica em cases.html -->
@@ -78,7 +78,7 @@
       <div class="cases__acoes">
         <button class="seta" type="button" id="tripaAnt" aria-label="Cases anteriores">&larr;</button>
         <button class="seta" type="button" id="tripaProx" aria-label="Próximos cases">&rarr;</button>
-        <a class="burn-btn burn-btn--ghost" href="cases.html">Todos os cases</a>
+        <a class="burn-btn burn-btn--ghost" href="cases.html" data-en="All cases">Todos os cases</a>
       </div>
     </div>
     <div class="tripa" id="tripa" data-cursor="drag" tabindex="0" aria-label="Cases em destaque"></div>
@@ -87,8 +87,8 @@
   <!-- SERVIÇOS: título e frase em cima; embaixo, o vídeo grande à esquerda e as frentes à direita. Itens em conteudo/site.json -->
   <section class="servicos" id="servicos">
     <div class="servicos__topo">
-      <div class="cantos" data-ver><h2 class="h2" data-palavras>O que a<br>gente faz</h2></div>
-      <p class="servicos__lead" data-entra>Do roteiro ao arquivo final. Filme pensado para o lugar onde ele vai passar, da TV ao feed.</p>
+      <div class="cantos" data-ver><h2 class="h2" data-palavras data-en="What&lt;br&gt;we do">O que a<br>gente faz</h2></div>
+      <p class="servicos__lead" data-entra data-en="From script to final file. Film made for where it's going to play, from TV to feed.">Do roteiro ao arquivo final. Filme pensado para o lugar onde ele vai passar, da TV ao feed.</p>
     </div>
     <div class="servicos__quadro pixel" id="servicosQuadro" data-entra><video muted playsinline preload="none" aria-hidden="true"></video><video muted playsinline preload="none" aria-hidden="true"></video></div>
     <div class="servicos__grade" id="servicosGrade"></div>
@@ -96,7 +96,7 @@
 
   <!-- PROCESSO: quatro etapas. Itens em conteudo/site.json -->
   <section class="processo" id="processo">
-    <div class="cantos" data-ver><h2 class="h2 centro" data-palavras>Como a<br>gente roda</h2></div>
+    <div class="cantos" data-ver><h2 class="h2 centro" data-palavras data-en="How&lt;br&gt;we roll">Como a<br>gente roda</h2></div>
     <ol class="processo__grade" id="processoGrade" data-ver></ol>
   </section>
 
@@ -104,28 +104,28 @@
 
   <!-- GALERIA: frames dos filmes, em duas faixas que correm em sentidos opostos -->
   <section class="galeria" id="galeria" aria-label="Galeria" hidden>
-    <div class="cantos galeria__titulo" data-ver><h2 class="h2 centro" data-palavras>Galeria</h2></div>
+    <div class="cantos galeria__titulo" data-ver><h2 class="h2 centro" data-palavras data-en="Gallery">Galeria</h2></div>
     <div class="galeria__linha" id="galeriaA"></div>
     <div class="galeria__linha galeria__linha--volta" id="galeriaB"></div>
   </section>
 
   <!-- PERGUNTAS. Itens em conteudo/site.json -->
   <section class="faq" id="faq" hidden>
-    <div class="cantos" data-ver><h2 class="h2" data-palavras>Perguntas<br>que sempre<br>chegam</h2></div>
+    <div class="cantos" data-ver><h2 class="h2" data-palavras data-en="Questions&lt;br&gt;we always&lt;br&gt;get">Perguntas<br>que sempre<br>chegam</h2></div>
     <div class="faq__lista" id="faqLista" data-entra></div>
   </section>
 
   <!-- CONTATO -->
   <section class="contato" id="contato">
     <div class="contato__esq">
-      <div class="cantos" data-ver><h2 class="h2" data-palavras>Bora rodar!</h2></div>
-      <p class="contato__frase" data-entra>Conta a ideia, o prazo e onde o filme vai passar. A gente volta com plano e orçamento.</p>
+      <div class="cantos" data-ver><h2 class="h2" data-palavras data-en="Let's roll!">Bora rodar!</h2></div>
+      <p class="contato__frase" data-entra data-en="Tell us the idea, the deadline and where the film will play. We come back with a plan and a budget.">Conta a ideia, o prazo e onde o filme vai passar. A gente volta com plano e orçamento.</p>
       <form class="formulario" id="formulario" novalidate data-entra>
-        <div class="campo"><label class="so-leitor" for="campoNome">Nome</label><input id="campoNome" name="nome" type="text" autocomplete="name" placeholder="Nome" required></div>
+        <div class="campo"><label class="so-leitor" for="campoNome" data-en="Name">Nome</label><input id="campoNome" name="nome" type="text" autocomplete="name" placeholder="Nome" data-en-placeholder="Name" required></div>
         <div class="campo"><label class="so-leitor" for="campoEmail">E-mail</label><input id="campoEmail" name="email" type="email" autocomplete="email" placeholder="E-mail" required></div>
-        <div class="campo campo--largo"><label class="so-leitor" for="campoMensagem">Descreva seu projeto</label><textarea id="campoMensagem" name="mensagem" placeholder="Descreva seu projeto" required></textarea></div>
+        <div class="campo campo--largo"><label class="so-leitor" for="campoMensagem" data-en="Describe your project">Descreva seu projeto</label><textarea id="campoMensagem" name="mensagem" placeholder="Descreva seu projeto" data-en-placeholder="Describe your project" required></textarea></div>
         <div class="formulario__fim">
-          <button class="burn-btn burn-btn--primary" type="submit">Enviar pedido</button>
+          <button class="burn-btn burn-btn--primary" type="submit" data-en="Send request">Enviar pedido</button>
           <p class="formulario__status" id="formStatus" role="status" aria-live="polite"></p>
         </div>
       </form>
@@ -134,9 +134,9 @@
       <ul class="lista-contato" id="contatoDiretos"></ul>
       <ul class="redes" id="contatoRedes"></ul>
       <ul class="lista-nav">
+        <li><a href="#estudio">BURN</a></li>
         <li><a href="cases.html">Cases</a></li>
-        <li><a href="#estudio">Estúdio</a></li>
-        <li><a href="#topo">Início</a></li>
+        <li><a href="#topo" data-en="Home">Início</a></li>
       </ul>
     </div>
     <footer class="rodape">
@@ -152,7 +152,7 @@
 <dialog class="player" id="player" aria-label="Player">
   <div class="player__topo">
     <span class="burn-label burn-label--ink player__titulo" id="playerTitulo"></span>
-    <button class="burn-label burn-label--ink player__fechar" id="playerFechar" type="button">Fechar</button>
+    <button class="burn-label burn-label--ink player__fechar" id="playerFechar" type="button" data-en="Close">Fechar</button>
   </div>
   <div class="player__palco" id="playerPalco"></div>
 </dialog>

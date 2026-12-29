@@ -21,14 +21,14 @@
     <img src="assets/logo/burn-icone-negativo.svg" width="22" height="32" alt="">
   </a>
   <nav class="nav__links" aria-label="Principal">
+    <a href="index.html#estudio">BURN</a>
     <a href="cases.html" aria-current="page">Cases</a>
-    <a href="index.html#estudio">Estúdio</a>
-    <a href="#contato">Contato</a>
+    <a href="#contato" data-en="Contact">Contato</a>
   </nav>
 </header>
 
 <!-- Cursor: vira PLAY sobre vídeo e ARRASTE sobre a tripa de cases -->
-<div class="cursor is-fora" id="cursor" aria-hidden="true"><div class="cursor__forma"><span class="cursor__play"><i>&lsaquo;</i>&#9654; Play<i>&rsaquo;</i></span><span class="cursor__drag">&lsaquo; Arraste &rsaquo;</span></div></div>
+<div class="cursor is-fora" id="cursor" aria-hidden="true"><div class="cursor__forma"><span class="cursor__play"><i>&lsaquo;</i>&#9654; Play<i>&rsaquo;</i></span><span class="cursor__drag" data-en="&amp;lsaquo; Drag &amp;rsaquo;">&lsaquo; Arraste &rsaquo;</span></div></div>
 
 <main>
 
@@ -47,14 +47,14 @@
   <!-- CONTATO -->
   <section class="contato" id="contato">
     <div class="contato__esq">
-      <div class="cantos" data-ver><h2 class="h2" data-palavras>Bora rodar!</h2></div>
-      <p class="contato__frase" data-entra>Conta a ideia, o prazo e onde o filme vai passar. A gente volta com plano e orçamento.</p>
+      <div class="cantos" data-ver><h2 class="h2" data-palavras data-en="Let's roll!">Bora rodar!</h2></div>
+      <p class="contato__frase" data-entra data-en="Tell us the idea, the deadline and where the film will play. We come back with a plan and a budget.">Conta a ideia, o prazo e onde o filme vai passar. A gente volta com plano e orçamento.</p>
       <form class="formulario" id="formulario" novalidate data-entra>
-        <div class="campo"><label class="so-leitor" for="campoNome">Nome</label><input id="campoNome" name="nome" type="text" autocomplete="name" placeholder="Nome" required></div>
+        <div class="campo"><label class="so-leitor" for="campoNome" data-en="Name">Nome</label><input id="campoNome" name="nome" type="text" autocomplete="name" placeholder="Nome" data-en-placeholder="Name" required></div>
         <div class="campo"><label class="so-leitor" for="campoEmail">E-mail</label><input id="campoEmail" name="email" type="email" autocomplete="email" placeholder="E-mail" required></div>
-        <div class="campo campo--largo"><label class="so-leitor" for="campoMensagem">Descreva seu projeto</label><textarea id="campoMensagem" name="mensagem" placeholder="Descreva seu projeto" required></textarea></div>
+        <div class="campo campo--largo"><label class="so-leitor" for="campoMensagem" data-en="Describe your project">Descreva seu projeto</label><textarea id="campoMensagem" name="mensagem" placeholder="Descreva seu projeto" data-en-placeholder="Describe your project" required></textarea></div>
         <div class="formulario__fim">
-          <button class="burn-btn burn-btn--primary" type="submit">Enviar pedido</button>
+          <button class="burn-btn burn-btn--primary" type="submit" data-en="Send request">Enviar pedido</button>
           <p class="formulario__status" id="formStatus" role="status" aria-live="polite"></p>
         </div>
       </form>
@@ -63,9 +63,9 @@
       <ul class="lista-contato" id="contatoDiretos"></ul>
       <ul class="redes" id="contatoRedes"></ul>
       <ul class="lista-nav">
+        <li><a href="index.html#estudio">BURN</a></li>
         <li><a href="cases.html">Cases</a></li>
-        <li><a href="index.html#estudio">Estúdio</a></li>
-        <li><a href="index.html#topo">Início</a></li>
+        <li><a href="index.html#topo" data-en="Home">Início</a></li>
       </ul>
     </div>
     <footer class="rodape">
@@ -81,7 +81,7 @@
 <dialog class="player" id="player" aria-label="Player">
   <div class="player__topo">
     <span class="burn-label burn-label--ink player__titulo" id="playerTitulo"></span>
-    <button class="burn-label burn-label--ink player__fechar" id="playerFechar" type="button">Fechar</button>
+    <button class="burn-label burn-label--ink player__fechar" id="playerFechar" type="button" data-en="Close">Fechar</button>
   </div>
   <div class="player__palco" id="playerPalco"></div>
 </dialog>

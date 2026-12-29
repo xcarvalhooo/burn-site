@@ -157,5 +157,74 @@
       "pergunta": "Como começo um projeto?",
       "resposta": "Manda a ideia pelo formulário aqui embaixo. A gente responde com as primeiras perguntas e marca uma conversa."
     }
-  ]
+  ],
+  "en": {
+    "numeros": [
+      {
+        "rotulo": "shoot days"
+      },
+      {
+        "rotulo": "films delivered"
+      },
+      {
+        "rotulo": "raw footage"
+      }
+    ],
+    "servicos": {
+      "itens": [
+        {
+          "titulo": "Commercials",
+          "texto": "Campaign, launch and product film. Strong idea, tight set and cinema-grade finishing."
+        },
+        {
+          "titulo": "Corporate and events",
+          "texto": "Manifesto, case film, coverage and recap. The brand's story told with rhythm, without the corporate-video look."
+        },
+        {
+          "titulo": "Social and fashion film",
+          "texto": "Reels, verticals and fashion film. Content born in the network's format, not forced into it."
+        }
+      ]
+    },
+    "processo": [
+      {
+        "titulo": "Briefing",
+        "texto": "We listen to the idea, the deadline and where the film will play. You get a proposal with scope and price locked."
+      },
+      {
+        "titulo": "Creative",
+        "texto": "Script, references and shot list. The film stands on paper before the camera rolls."
+      },
+      {
+        "titulo": "Set",
+        "texto": "Production, direction and cinematography. A crew sized to the project and a shoot day with no surprises."
+      },
+      {
+        "titulo": "Post and delivery",
+        "texto": "Edit, color, motion and sound. Out comes the film, along with the versions for each screen."
+      }
+    ],
+    "faq": [
+      {
+        "pergunta": "How much does a film cost?",
+        "resposta": "It depends on script, shoot days, crew and finishing. We build the budget from your brief and send the proposal in three scope options."
+      },
+      {
+        "pergunta": "How long does it take?",
+        "resposta": "It varies with the size of the project. The timeline comes locked in the proposal, stage by stage, before anything starts."
+      },
+      {
+        "pergunta": "Do you handle everything, from script to delivery?",
+        "resposta": "Yes: creative, production, set and post. We also step into a single stage when the project arrives partly solved."
+      },
+      {
+        "pergunta": "Do you deliver versions for social media?",
+        "resposta": "Yes. Horizontal, vertical and the cuts each network asks for, planned from the shot list."
+      },
+      {
+        "pergunta": "How do I start a project?",
+        "resposta": "Send the idea through the form below. We reply with the first questions and set up a call."
+      }
+    ]
+  }
 }
