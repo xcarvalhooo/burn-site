@@ -10,19 +10,36 @@
   const temHover = matchMedia("(hover: hover) and (pointer: fine)").matches;
 
   /* ---------- Idioma: português no Brasil, inglês fora ----------
-     Site estático não enxerga o país de quem acessa, então vale o fuso horário do aparelho.
+     Quem decide é o país do endereço de rede do visitante, que o servidor informa em /api/pais
+     (por isso VPN de outro país mostra o site em inglês). Se essa consulta falhar, como na prévia
+     ou no "Ver site" do Mac, vale o fuso horário do aparelho.
      Para testar: abrir com ?lang=en ou ?lang=pt no endereço. */
   const FUSOS_BR = ["America/Sao_Paulo", "America/Bahia", "America/Fortaleza", "America/Recife", "America/Maceio", "America/Belem", "America/Santarem", "America/Araguaina", "America/Manaus", "America/Cuiaba", "America/Campo_Grande", "America/Porto_Velho", "America/Boa_Vista", "America/Rio_Branco", "America/Eirunepe", "America/Noronha"];
-  function idioma() {
-    const pedido = new URLSearchParams(location.search).get("lang");
-    if (pedido === "en" || pedido === "pt") { try { sessionStorage.setItem("burn-lang", pedido); } catch (e) {} return pedido; }
-    try { const guardado = sessionStorage.getItem("burn-lang"); if (guardado === "en" || guardado === "pt") return guardado; } catch (e) {}
+  function idiomaPeloAparelho() {
     let fuso = "";
     try { fuso = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch (e) {}
     if (fuso) return FUSOS_BR.includes(fuso) ? "pt" : "en";
     return /^pt/i.test(navigator.language || "pt") ? "pt" : "en";
   }
-  const EN = idioma() === "en";
+  async function idioma() {
+    const pedido = new URLSearchParams(location.search).get("lang");
+    if (pedido === "en" || pedido === "pt") { try { sessionStorage.setItem("burn-lang", pedido); } catch (e) {} return pedido; }
+    try { const guardado = sessionStorage.getItem("burn-lang"); if (guardado === "en" || guardado === "pt") return guardado; } catch (e) {}
+    if (location.protocol === "http:" || location.protocol === "https:") {
+      try {
+        const controle = new AbortController();
+        const limite = setTimeout(() => controle.abort(), 1500);
+        const resposta = await fetch("/api/pais", { cache: "no-store", signal: controle.signal });
+        clearTimeout(limite);
+        if (resposta.ok && /json/.test(resposta.headers.get("content-type") || "")) {
+          const pais = String((await resposta.json()).pais || "");
+          if (/^[A-Z]{2}$/.test(pais)) return pais === "BR" ? "pt" : "en";
+        }
+      } catch (e) { /* sem resposta: cai no fuso do aparelho */ }
+    }
+    return idiomaPeloAparelho();
+  }
+  let EN = false;
   const t = (pt, en) => (EN ? en : pt);
   /* Os textos em inglês do HTML ficam no atributo data-en de cada elemento. */
   function traduzir() {
@@ -758,6 +775,7 @@
   }
 
   async function iniciar() {
+    EN = (await idioma()) === "en";
     traduzir();
     semViuvas();
     document.querySelectorAll("[data-palavras]").forEach(partirPalavras);
