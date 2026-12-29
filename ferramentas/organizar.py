@@ -23,7 +23,7 @@ RAIZ = Path(__file__).resolve().parent.parent
 PROJETOS = RAIZ / "conteudo" / "projetos.json"
 ANTERIOR = RAIZ / "conteudo" / "projetos.anterior.json"
 PORTA = 8421
-EDITAVEIS = {"titulo": str, "cliente": str, "categoria": str, "destaque": bool}
+EDITAVEIS = {"titulo": str, "cliente": str, "categoria": str, "destaque": bool, "ativo": bool}
 
 
 class Pedido(SimpleHTTPRequestHandler):

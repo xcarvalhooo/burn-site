@@ -1,21 +1,5 @@
 [
   {
-    "slug": "coca-cola-stand-hyperlapse",
-    "original": "Coca-Cola - Stand Hyperlapse.mov",
-    "titulo": "Stand Hyperlapse",
-    "cliente": "Coca-Cola",
-    "categoria": "",
-    "ano": 2026,
-    "destaque": false,
-    "previewInicio": 0.2,
-    "link": "https://vimeo.com/1257516845",
-    "video": "videos/web/coca-cola-stand-hyperlapse.mp4",
-    "preview": "videos/web/coca-cola-stand-hyperlapse-preview.mp4",
-    "capa": "videos/web/coca-cola-stand-hyperlapse.jpg",
-    "formato": "9:16",
-    "duracao": "00:01"
-  },
-  {
     "slug": "suco-aurora",
     "original": "Sucos Aurora - Torcida Verde e Amarela (2026).mov",
     "titulo": "Torcida Verde e Amarela",
@@ -29,7 +13,8 @@
     "capa": "videos/web/suco-aurora.jpg",
     "formato": "16:9",
     "duracao": "00:46",
-    "ano": 2026
+    "ano": 2026,
+    "ativo": true
   },
   {
     "slug": "buser-manifesto-de-rebranding",
@@ -45,7 +30,8 @@
     "capa": "videos/web/buser-manifesto-de-rebranding.jpg",
     "formato": "16:9",
     "duracao": "01:26",
-    "ano": 2024
+    "ano": 2024,
+    "ativo": true
   },
   {
     "slug": "case-vivo",
@@ -61,7 +47,8 @@
     "capa": "videos/web/case-vivo.jpg",
     "formato": "16:9",
     "duracao": "03:00",
-    "ano": 2025
+    "ano": 2025,
+    "ativo": true
   },
   {
     "slug": "bloomberg-linea-summit-2026",
@@ -77,7 +64,8 @@
     "preview": "videos/web/bloomberg-linea-summit-2026-preview.mp4",
     "capa": "videos/web/bloomberg-linea-summit-2026.jpg",
     "formato": "16:9",
-    "duracao": "02:08"
+    "duracao": "02:08",
+    "ativo": true
   },
   {
     "slug": "oscar-fashion-film-inverno-24",
@@ -93,12 +81,13 @@
     "preview": "videos/web/oscar-fashion-film-inverno-24-preview.mp4",
     "capa": "videos/web/oscar-fashion-film-inverno-24.jpg",
     "formato": "16:9",
-    "duracao": "00:30"
+    "duracao": "00:30",
+    "ativo": true
   },
   {
     "slug": "bgs-monster-energy",
     "original": "Monster Energy - BGS (2024).mp4",
-    "titulo": "BGS",
+    "titulo": "BGSpara Jelly Art",
     "cliente": "Monster Energy",
     "categoria": "",
     "destaque": true,
@@ -109,7 +98,8 @@
     "capa": "videos/web/bgs-monster-energy.jpg",
     "formato": "16:9",
     "duracao": "01:49",
-    "ano": 2024
+    "ano": 2024,
+    "ativo": true
   },
   {
     "slug": "diadora-running-ss-23-24",
@@ -125,7 +115,8 @@
     "capa": "videos/web/diadora-running-ss-23-24.jpg",
     "formato": "16:9",
     "duracao": "00:42",
-    "ano": 2023
+    "ano": 2023,
+    "ativo": true
   },
   {
     "slug": "diadora-sportswear-ss-23-24",
@@ -141,7 +132,8 @@
     "capa": "videos/web/diadora-sportswear-ss-23-24.jpg",
     "formato": "16:9",
     "duracao": "00:47",
-    "ano": 2023
+    "ano": 2023,
+    "ativo": true
   },
   {
     "slug": "buser-mano-brown",
@@ -157,7 +149,8 @@
     "capa": "videos/web/buser-mano-brown.jpg",
     "formato": "16:9",
     "duracao": "01:00",
-    "ano": 2022
+    "ano": 2022,
+    "ativo": true
   },
   {
     "slug": "buser-embaixadores-pedro-scooby",
@@ -173,7 +166,8 @@
     "capa": "videos/web/buser-embaixadores-pedro-scooby.jpg",
     "formato": "16:9",
     "duracao": "01:29",
-    "ano": 2024
+    "ano": 2024,
+    "ativo": true
   },
   {
     "slug": "dell-diego-puerta",
@@ -189,12 +183,13 @@
     "capa": "videos/web/dell-diego-puerta.jpg",
     "formato": "16:9",
     "duracao": "02:29",
-    "ano": 2026
+    "ano": 2026,
+    "ativo": true
   },
   {
     "slug": "team-vitality-teaser-less",
     "original": "Team Vitality - Teaser de anúncio Less (2025).mp4",
-    "titulo": "Teaser de anúncio Less",
+    "titulo": "Teaser de anúncio Less para Jelly Art",
     "cliente": "Team Vitality",
     "categoria": "",
     "destaque": false,
@@ -205,7 +200,8 @@
     "capa": "videos/web/team-vitality-teaser-less.jpg",
     "formato": "16:9",
     "duracao": "00:30",
-    "ano": 2025
+    "ano": 2025,
+    "ativo": true
   },
   {
     "slug": "emw-borrachinha-500-casino",
@@ -221,7 +217,8 @@
     "capa": "videos/web/emw-borrachinha-500-casino.jpg",
     "formato": "16:9",
     "duracao": "00:59",
-    "ano": 2025
+    "ano": 2025,
+    "ativo": true
   },
   {
     "slug": "diadora-uniforme-sjec-24",
@@ -237,7 +234,8 @@
     "preview": "videos/web/diadora-uniforme-sjec-24-preview.mp4",
     "capa": "videos/web/diadora-uniforme-sjec-24.jpg",
     "formato": "16:9",
-    "duracao": "00:35"
+    "duracao": "00:35",
+    "ativo": true
   },
   {
     "slug": "oscar-lancamento-inverno-tv",
@@ -253,7 +251,8 @@
     "capa": "videos/web/oscar-lancamento-inverno-tv.jpg",
     "formato": "16:9",
     "duracao": "00:30",
-    "ano": 2024
+    "ano": 2024,
+    "ativo": true
   },
   {
     "slug": "oscar-fashion-film-esporte",
@@ -269,7 +268,8 @@
     "capa": "videos/web/oscar-fashion-film-esporte.jpg",
     "formato": "16:9",
     "duracao": "00:32",
-    "ano": 2025
+    "ano": 2025,
+    "ativo": true
   },
   {
     "slug": "oscar-fashion-film-geral",
@@ -285,7 +285,8 @@
     "capa": "videos/web/oscar-fashion-film-geral.jpg",
     "formato": "16:9",
     "duracao": "00:31",
-    "ano": 2025
+    "ano": 2025,
+    "ativo": true
   },
   {
     "slug": "oscar-tenis-tvs",
@@ -301,7 +302,8 @@
     "capa": "videos/web/oscar-tenis-tvs.jpg",
     "formato": "16:9",
     "duracao": "01:02",
-    "ano": 2024
+    "ano": 2024,
+    "ativo": true
   },
   {
     "slug": "jacques-janine-filme-de-divulgacao",
@@ -317,7 +319,8 @@
     "capa": "videos/web/jacques-janine-filme-de-divulgacao.jpg",
     "formato": "16:9",
     "duracao": "00:51",
-    "ano": 2023
+    "ano": 2023,
+    "ativo": true
   },
   {
     "slug": "spons-institucional",
@@ -333,7 +336,8 @@
     "capa": "videos/web/spons-institucional.jpg",
     "formato": "16:9",
     "duracao": "01:44",
-    "ano": 2025
+    "ano": 2025,
+    "ativo": true
   },
   {
     "slug": "gaston-dia-das-maes-24",
@@ -349,7 +353,8 @@
     "preview": "videos/web/gaston-dia-das-maes-24-preview.mp4",
     "capa": "videos/web/gaston-dia-das-maes-24.jpg",
     "formato": "16:9",
-    "duracao": "00:30"
+    "duracao": "00:30",
+    "ativo": true
   },
   {
     "slug": "nipbr-rotina-30",
@@ -365,7 +370,8 @@
     "capa": "videos/web/nipbr-rotina-30.jpg",
     "formato": "16:9",
     "duracao": "00:30",
-    "ano": 2025
+    "ano": 2025,
+    "ativo": true
   },
   {
     "slug": "a-soma-site",
@@ -381,7 +387,8 @@
     "capa": "videos/web/a-soma-site.jpg",
     "formato": "16:9",
     "duracao": "00:30",
-    "ano": 2025
+    "ano": 2025,
+    "ativo": true
   },
   {
     "slug": "execucao-trabalhista",
@@ -397,7 +404,8 @@
     "capa": "videos/web/execucao-trabalhista.jpg",
     "formato": "16:9",
     "duracao": "02:33",
-    "ano": 2026
+    "ano": 2026,
+    "ativo": false
   },
   {
     "slug": "lets-swap",
@@ -413,7 +421,8 @@
     "capa": "videos/web/lets-swap.jpg",
     "formato": "16:9",
     "duracao": "00:16",
-    "ano": 2026
+    "ano": 2026,
+    "ativo": true
   },
   {
     "slug": "vacation-time",
@@ -429,7 +438,8 @@
     "capa": "videos/web/vacation-time.jpg",
     "formato": "16:9",
     "duracao": "00:16",
-    "ano": 2026
+    "ano": 2026,
+    "ativo": true
   },
   {
     "slug": "buser-black-friday-2023",
@@ -445,7 +455,8 @@
     "preview": "videos/web/buser-black-friday-2023-preview.mp4",
     "capa": "videos/web/buser-black-friday-2023.jpg",
     "formato": "16:9",
-    "duracao": "00:17"
+    "duracao": "00:17",
+    "ativo": true
   },
   {
     "slug": "buser-promocao-5-anos",
@@ -461,7 +472,8 @@
     "capa": "videos/web/buser-promocao-5-anos.jpg",
     "formato": "16:9",
     "duracao": "00:30",
-    "ano": 2023
+    "ano": 2023,
+    "ativo": true
   },
   {
     "slug": "buser-dia-dos-namorados",
@@ -477,7 +489,8 @@
     "capa": "videos/web/buser-dia-dos-namorados.jpg",
     "formato": "16:9",
     "duracao": "00:41",
-    "ano": 2022
+    "ano": 2022,
+    "ativo": true
   },
   {
     "slug": "buser-awareness-sp",
@@ -493,7 +506,8 @@
     "capa": "videos/web/buser-awareness-sp.jpg",
     "formato": "16:9",
     "duracao": "00:30",
-    "ano": 2023
+    "ano": 2023,
+    "ativo": true
   },
   {
     "slug": "buser-final-de-ano-2021",
@@ -509,7 +523,8 @@
     "preview": "videos/web/buser-final-de-ano-2021-preview.mp4",
     "capa": "videos/web/buser-final-de-ano-2021.jpg",
     "formato": "16:9",
-    "duracao": "00:30"
+    "duracao": "00:30",
+    "ativo": true
   },
   {
     "slug": "buser-produto-2023",
@@ -525,7 +540,8 @@
     "preview": "videos/web/buser-produto-2023-preview.mp4",
     "capa": "videos/web/buser-produto-2023.jpg",
     "formato": "16:9",
-    "duracao": "00:30"
+    "duracao": "00:30",
+    "ativo": true
   },
   {
     "slug": "buser-produto-2022-a",
@@ -541,7 +557,8 @@
     "preview": "videos/web/buser-produto-2022-a-preview.mp4",
     "capa": "videos/web/buser-produto-2022-a.jpg",
     "formato": "16:9",
-    "duracao": "00:15"
+    "duracao": "00:15",
+    "ativo": true
   },
   {
     "slug": "buser-produto-2022-b",
@@ -557,7 +574,8 @@
     "preview": "videos/web/buser-produto-2022-b-preview.mp4",
     "capa": "videos/web/buser-produto-2022-b.jpg",
     "formato": "16:9",
-    "duracao": "00:15"
+    "duracao": "00:15",
+    "ativo": true
   },
   {
     "slug": "cb-bumper-black-friday",
@@ -573,12 +591,30 @@
     "capa": "videos/web/cb-bumper-black-friday.jpg",
     "formato": "16:9",
     "duracao": "00:06",
-    "ano": 2024
+    "ano": 2024,
+    "ativo": true
+  },
+  {
+    "slug": "coca-cola-stand-hyperlapse",
+    "original": "Coca-Cola - Stand Hyperlapse.mov",
+    "titulo": "Stand Hyperlapse",
+    "cliente": "Coca-Cola",
+    "categoria": "",
+    "ano": 2026,
+    "destaque": false,
+    "previewInicio": 0.2,
+    "link": "https://vimeo.com/1257516845",
+    "video": "videos/web/coca-cola-stand-hyperlapse.mp4",
+    "preview": "videos/web/coca-cola-stand-hyperlapse-preview.mp4",
+    "capa": "videos/web/coca-cola-stand-hyperlapse.jpg",
+    "formato": "9:16",
+    "duracao": "00:01",
+    "ativo": true
   },
   {
     "slug": "coca-cola",
     "original": "Coca-Cola - Lollapalooza 23 (2023).mp4",
-    "titulo": "Lollapalooza 23",
+    "titulo": "Lollapalooza 23 para Jelly Art",
     "cliente": "Coca-Cola",
     "categoria": "",
     "destaque": false,
@@ -589,7 +625,8 @@
     "capa": "videos/web/coca-cola.jpg",
     "formato": "9:16",
     "duracao": "00:42",
-    "ano": 2023
+    "ano": 2023,
+    "ativo": true
   },
   {
     "slug": "melitta-reels-90s",
@@ -605,12 +642,13 @@
     "capa": "videos/web/melitta-reels-90s.jpg",
     "formato": "9:16",
     "duracao": "01:29",
-    "ano": 2025
+    "ano": 2025,
+    "ativo": true
   },
   {
     "slug": "recap-dia-3",
     "original": "Vivo - Recap Lollapalooza 25 (2025).mp4",
-    "titulo": "Recap Lollapalooza 25",
+    "titulo": "Recap Lollapalooza 25 para Jelly Art",
     "cliente": "Vivo",
     "categoria": "",
     "destaque": false,
@@ -621,12 +659,13 @@
     "capa": "videos/web/recap-dia-3.jpg",
     "formato": "9:16",
     "duracao": "00:52",
-    "ano": 2025
+    "ano": 2025,
+    "ativo": true
   },
   {
     "slug": "volks-golf-1",
     "original": "Volkswagen - Golf 1.mov",
-    "titulo": "Golf 1",
+    "titulo": "Frames do VW Golf para Pasqua Films",
     "cliente": "Volkswagen",
     "categoria": "",
     "destaque": false,
@@ -636,6 +675,7 @@
     "preview": "videos/web/volks-golf-1-preview.mp4",
     "capa": "videos/web/volks-golf-1.jpg",
     "formato": "9:16",
-    "duracao": "00:06"
+    "duracao": "00:06",
+    "ativo": true
   }
 ]

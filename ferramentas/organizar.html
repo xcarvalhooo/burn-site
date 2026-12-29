@@ -36,11 +36,13 @@
   .rotulo > span { font-size:10px; letter-spacing:.08em; text-transform:uppercase; color:var(--ink-muted); }
   .marca { display:flex; align-items:center; gap:8px; font-size:13px; white-space:nowrap; cursor:pointer; }
   .marca input { width:20px; height:20px; accent-color:var(--destaque); }
+  .marcas { display:grid; gap:8px; }
+  .linha.is-inativo img, .linha.is-inativo .rotulo { opacity:.35; }
   .setas { display:flex; gap:4px; }
   .setas button { width:38px; height:38px; background:none; border:1px solid var(--line-strong); color:var(--ink); font-size:16px; cursor:pointer; }
   .setas button:hover { background:var(--ink); color:var(--ground); }
   .erro { padding:24px; border:1px solid var(--destaque); max-width:46em; margin-top:32px; line-height:1.6; }
-  @media (max-width:1000px) { .linha { grid-template-columns:36px 96px minmax(0, 1fr) 84px; } .linha img { width:96px; height:54px; } .linha .campo-cliente, .linha .campo-ano, .linha .marca { grid-column:3 / -1; } }
+  @media (max-width:1000px) { .linha { grid-template-columns:36px 96px minmax(0, 1fr) 84px; } .linha img { width:96px; height:54px; } .linha .campo-cliente, .linha .campo-ano, .linha .marcas { grid-column:3 / -1; } }
 </style>
 </head>
 <body>
@@ -53,7 +55,7 @@
   </div>
 </div>
 
-<p class="ajuda"><b>Arraste</b> pela alça à&nbsp;esquerda (ou&nbsp;use as&nbsp;setas) para mudar a&nbsp;ordem. A&nbsp;ordem daqui é&nbsp;a&nbsp;ordem do&nbsp;site. Marque <b>Na home</b> nos filmes que devem aparecer na tripa da página inicial. Ao terminar, clique em <b>Salvar</b>; para&nbsp;publicar, rode&nbsp;o&nbsp;"Atualizar&nbsp;site".</p>
+<p class="ajuda"><b>Arraste</b> pela alça à&nbsp;esquerda (ou&nbsp;use as&nbsp;setas) para mudar a&nbsp;ordem. A&nbsp;ordem daqui é&nbsp;a&nbsp;ordem do&nbsp;site. Marque <b>Na home</b> nos filmes que devem aparecer na tripa da página inicial. Desmarque <b>No&nbsp;site</b> para guardar um filme: ele sai do&nbsp;ar e&nbsp;continua aqui na&nbsp;lista. Ao terminar, clique em <b>Salvar</b>; para&nbsp;publicar, envie pelo GitHub&nbsp;Desktop (Commit e&nbsp;Push).</p>
 
 <div id="conteudo"></div>
 
@@ -105,14 +107,26 @@
     const ano = campo("Ano", "campo-ano", p.ano, "number");
     ano.querySelector("input").min = 1990; ano.querySelector("input").max = 2100;
     li.appendChild(ano);
-    const marca = el("label", "marca");
+    const marcas = el("div", "marcas");
+    // "No site": desmarcado, o case fica guardado e não aparece em lugar nenhum do site.
+    const noSite = el("label", "marca marca--site");
+    const caixaSite = el("input");
+    caixaSite.type = "checkbox"; caixaSite.checked = p.ativo !== false;
+    const pintar = () => li.classList.toggle("is-inativo", !caixaSite.checked);
+    caixaSite.addEventListener("change", () => { pintar(); marcar(true); });
+    noSite.appendChild(caixaSite);
+    noSite.appendChild(document.createTextNode("No site"));
+    marcas.appendChild(noSite);
+    const marca = el("label", "marca marca--home");
     const caixa = el("input");
     caixa.type = "checkbox"; caixa.checked = !!p.destaque;
     caixa.addEventListener("change", () => marcar(true));
     marca.appendChild(caixa);
-    marca.appendChild(document.createTextNode(vertical ? "Destaque" : "Na home"));
+    marca.appendChild(document.createTextNode("Na home"));
     if (vertical) marca.style.visibility = "hidden"; // a tripa da home só usa horizontais
-    li.appendChild(marca);
+    marcas.appendChild(marca);
+    li.appendChild(marcas);
+    pintar();
     const setas = el("div", "setas");
     [["\u2191", -1, "Subir"], ["\u2193", 1, "Descer"]].forEach(([sinal, sentido, nome]) => {
       const b = el("button", null, sinal);
@@ -182,7 +196,8 @@
         titulo: li.querySelector(".campo-titulo input").value,
         cliente: li.querySelector(".campo-cliente input").value,
         ano: ano ? parseInt(ano, 10) : "",
-        destaque: li.querySelector(".marca input").checked,
+        destaque: li.querySelector(".marca--home input").checked,
+        ativo: li.querySelector(".marca--site input").checked,
       };
     });
   }

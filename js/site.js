@@ -113,10 +113,20 @@
   /* ---------- Carga ----------
      O contador sobe até 90 e espera o vídeo do topo ficar pronto para fechar em 100.
      Quem já viu nesta visita passa por uma versão curta. */
+  /* O vídeo do topo só começa quando a carga termina, para ninguém perder as primeiras cenas. */
+  let cargaTerminou = false;
+  function tocarHero() {
+    const video = $("heroVideo");
+    if (!video || semMovimento || !video.getAttribute("src")) return;
+    try { video.currentTime = 0; } catch (e) { /* ainda sem dados: começa do zero de qualquer jeito */ }
+    const tocar = video.play();
+    if (tocar && tocar.catch) tocar.catch(() => {});
+  }
+
   function abertura(aoTerminar) {
     const carga = $("carga");
     const video = $("heroVideo");
-    const soltar = () => { raiz.classList.remove("travado"); aoTerminar(); };
+    const soltar = () => { raiz.classList.remove("travado"); cargaTerminou = true; tocarHero(); aoTerminar(); };
     if (!carga) { soltar(); return; }
     if (semMovimento) { carga.remove(); soltar(); return; }
 
@@ -411,9 +421,10 @@
     if (hero.capa) video.poster = hero.capa;
     const fundo = hero.preview || hero.video;
     if (fundo && !semMovimento) {
+      video.preload = "auto";
       video.src = fundo;
-      const tocar = video.play();
-      if (tocar && tocar.catch) tocar.catch(() => {});
+      video.load(); // carrega e espera parado no primeiro quadro; quem dá o play é o fim da carga
+      if (cargaTerminou) tocarHero();
     }
     const botao = $("reelBtn");
     if (hero.video || hero.link) {
@@ -761,7 +772,9 @@
     frase();
     observar();
 
-    const [site, projetos] = await Promise.all([ler("conteudo/site.json", null), ler("conteudo/projetos.json", null)]);
+    const [site, todos] = await Promise.all([ler("conteudo/site.json", null), ler("conteudo/projetos.json", null)]);
+    // Case desmarcado em "No site" no organizador fica guardado, fora do ar.
+    const projetos = todos === null ? null : todos.filter((p) => p && p.ativo !== false);
     const dados = emIngles(site || {});
     montarHero(dados.hero);
     montarClientes(dados.clientes);
