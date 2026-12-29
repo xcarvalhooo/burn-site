@@ -139,7 +139,7 @@ def texto_duracao(segundos):
     return f"{s // 60:02d}:{s % 60:02d}"
 
 
-def codificar(original, nome, largura, altura, duracao, tem_audio, inicio_preview, segundos_preview):
+def codificar(original, nome, largura, altura, duracao, tem_audio, inicio_preview, segundos_preview, so_preview=False):
     filme = WEB / f"{nome}.mp4"
     preview = WEB / f"{nome}-preview.mp4"
     capa = WEB / f"{nome}.jpg"
@@ -158,7 +158,9 @@ def codificar(original, nome, largura, altura, duracao, tem_audio, inicio_previe
     ]
     if tem_audio:
         comando += ["-map", "0:a:0", "-c:a", "aac", "-b:a", f"{AUDIO_KBPS}k", "-ac", "2"]
-    rodar(comando + [str(filme)])
+    # Filme com link (Vimeo/YouTube) toca de lá: o site só precisa do preview e da capa.
+    if not so_preview:
+        rodar(comando + [str(filme)])
 
     # Preview mudo para o hover.
     inicio = min(max(inicio_preview, 0), max(duracao - 1, 0))
@@ -240,7 +242,10 @@ def main():
             inicio = round(duracao * 0.2, 1)
 
         assinatura = {"mtime": int(original.stat().st_mtime), "bytes": original.stat().st_size, "inicio": inicio}
-        prontos = all((WEB / n).exists() for n in (f"{nome}.mp4", f"{nome}-preview.mp4", f"{nome}.jpg"))
+        # Com link do Vimeo/YouTube no projeto, o filme completo não é comprimido nem guardado no site.
+        so_preview = bool(entrada and str(entrada.get("link") or "").strip()) and not eh_showreel
+        necessarios = (f"{nome}-preview.mp4", f"{nome}.jpg") if so_preview else (f"{nome}.mp4", f"{nome}-preview.mp4", f"{nome}.jpg")
+        prontos = all((WEB / n).exists() for n in necessarios)
         if prontos and nome not in cache and not opcoes.refazer:
             cache[nome] = assinatura  # já veio comprimido com o site: adota sem refazer
             gravar_json(CACHE, cache)
@@ -250,21 +255,26 @@ def main():
             falar(f"Comprimindo  {original.name}  ({mb(original):.0f} MB, {texto_duracao(duracao)}) ...")
             try:
                 filme, preview, capa, apertado = codificar(
-                    original, nome, largura, altura, duracao, tem_audio, inicio, segundos_preview)
+                    original, nome, largura, altura, duracao, tem_audio, inicio, segundos_preview, so_preview)
             except Exception as erro:
                 erros.append(f"{original.name}: {erro}")
                 continue
             cache[nome] = assinatura
             gravar_json(CACHE, cache)
-            falar(f"   filme {mb(filme):.1f} MB · preview {mb(preview):.1f} MB")
-            if mb(filme) > 95:
+            if so_preview:
+                falar(f"   preview {mb(preview):.1f} MB (o filme toca pelo link)")
+            else:
+                falar(f"   filme {mb(filme):.1f} MB · preview {mb(preview):.1f} MB")
+            if so_preview:
+                pass
+            elif mb(filme) > 95:
                 avisos.append(f"{nome}.mp4 ficou com {mb(filme):.0f} MB. O GitHub recusa acima de 100 MB: use um link do Vimeo/YouTube no campo \"link\".")
             elif apertado:
                 avisos.append(f"{original.name} é longo ({texto_duracao(duracao)}): para caber em {LIMITE_MB} MB a qualidade caiu. Considere colocar um link do Vimeo/YouTube no campo \"link\" do projeto.")
             (refeitos if entrada or eh_showreel else novos).append(nome)
 
         tecnicos = {
-            "video": f"videos/web/{nome}.mp4",
+            "video": f"videos/web/{nome}.mp4" if (WEB / f"{nome}.mp4").exists() else "",
             "preview": f"videos/web/{nome}-preview.mp4",
             "capa": f"videos/web/{nome}.jpg",
         }
